@@ -110,3 +110,11 @@ export const aiCreditsUrl = (
     workspace: workspaceSlug,
     loginHint,
   });
+
+/**
+ * Toast options for a failed suggestion: a "Try again" action when the caller
+ * can retry, otherwise none
+ * @param onRetry - Re-request the suggestion
+ */
+export const retryToastOptions = (onRetry?: () => void) =>
+  onRetry ? { action: { label: "Try again", onClick: onRetry } } : {};
