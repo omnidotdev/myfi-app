@@ -223,12 +223,15 @@ function ReconciliationRow({
   const handleSuggest = async () => {
     if (!bookId) return;
 
-    const suggestion = await suggest({
-      bookId,
-      description: item.memo ?? "",
-      amount: Number.parseFloat(item.amount),
-      date: item.date,
-    });
+    const suggestion = await suggest(
+      {
+        bookId,
+        description: item.memo ?? "",
+        amount: Number.parseFloat(item.amount),
+        date: item.date,
+      },
+      handleSuggest,
+    );
 
     if (suggestion) {
       setDebitAccountId(suggestion.debitAccountId);

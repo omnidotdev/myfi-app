@@ -9,6 +9,7 @@ import type {
 import {
   aiCreditsUrl,
   aiUpgradeUrl,
+  retryToastOptions,
 } from "@/features/reconciliation/api/categorySuggestion";
 import { suggestCategory } from "@/features/reconciliation/api/suggestCategory";
 import useHubLoginHint from "@/lib/auth/useHubLoginHint";
@@ -61,8 +62,9 @@ const showPaymentRequired = (workspaceSlug?: string, loginHint?: string) => {
 /**
  * Request an AI categorization suggestion and surface the expected non-success
  * outcomes (AI needs credits or a paid plan, included AI used for the period,
- * AI disabled, no confident answer, failure) as toasts. Returns the
- * suggestion on success or null otherwise, so a caller just prefills its inputs.
+ * AI disabled, an unusable answer, failure) as toasts, each failure offering
+ * `onRetry` as a "Try again" action. Returns the suggestion on success or null
+ * otherwise, so a caller just prefills its inputs.
  * Reusable by both the inline reconciliation row and a future bulk review queue.
  */
 const useCategorySuggestion = () => {
@@ -72,7 +74,12 @@ const useCategorySuggestion = () => {
 
   const suggest = async (
     input: SuggestCategoryInput,
+    onRetry?: () => void,
   ): Promise<CategorySuggestion | null> => {
+    // A failed suggestion is never applied; the toast offers another try
+    const failed = (message: string) =>
+      toast.error(message, retryToastOptions(onRetry));
+
     setIsLoading(true);
 
     try {
@@ -88,13 +95,15 @@ const useCategorySuggestion = () => {
           showAllowanceUsed(workspaceSlug, loginHint);
           return null;
         case "disabled":
-          toast.error("AI suggestions are unavailable right now");
+          failed("AI suggestions are unavailable right now");
           return null;
         case "no_suggestion":
-          toast.error("No confident suggestion for this transaction");
+          failed(
+            "Could not suggest a category for this transaction. Please try again.",
+          );
           return null;
         default:
-          toast.error("Could not generate a suggestion");
+          failed("Could not generate a suggestion. Please try again.");
           return null;
       }
     } finally {

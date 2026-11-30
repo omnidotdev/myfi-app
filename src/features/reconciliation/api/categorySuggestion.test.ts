@@ -4,6 +4,7 @@ import {
   aiCreditsUrl,
   aiUpgradeUrl,
   parseSuggestResponse,
+  retryToastOptions,
 } from "./categorySuggestion";
 
 const okSuggestion = {
@@ -74,7 +75,8 @@ describe("parseSuggestResponse", () => {
   test("maps 422 to no_suggestion", async () => {
     const result = await parseSuggestResponse(
       jsonResponse(422, {
-        error: "No confident suggestion for this transaction",
+        error:
+          "Could not suggest a category for this transaction. Please try again.",
       }),
     );
 
@@ -167,5 +169,22 @@ describe("aiCreditsUrl", () => {
 
   test("is empty when no account hub is configured", () => {
     expect(aiCreditsUrl(undefined, "acme")).toBe("");
+  });
+});
+
+describe("retryToastOptions", () => {
+  test("offers a Try again action that re-requests the suggestion", () => {
+    let retried = 0;
+    const options = retryToastOptions(() => {
+      retried++;
+    });
+
+    expect(options.action?.label).toBe("Try again");
+    options.action?.onClick();
+    expect(retried).toBe(1);
+  });
+
+  test("offers no action when the caller cannot retry", () => {
+    expect(retryToastOptions()).toEqual({});
   });
 });
