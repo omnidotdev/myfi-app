@@ -59,8 +59,11 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { WorkspaceProvider } from "@/providers/WorkspaceProvider";
 
 export const Route = createFileRoute("/_app")({
-  beforeLoad: ({ context: { session } }) => {
-    if (!session?.user) throw redirect({ to: "/" });
+  beforeLoad: ({ context: { session }, location }) => {
+    // keep the page asked for (an email link, say) through sign-in
+    if (!session?.user) {
+      throw redirect({ to: "/signin", search: { redirect: location.href } });
+    }
   },
   component: AuthLayout,
 });

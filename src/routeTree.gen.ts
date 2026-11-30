@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SigninRouteImport } from './routes/signin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AppRouteImport } from './routes/_app'
@@ -87,6 +88,11 @@ import { Route as AppAtChar123workspaceSlugChar125Char126AssetsAssetIdRouteImpor
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -548,6 +554,7 @@ const AppAtChar123workspaceSlugChar125Char126AssetsAssetIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
   '/privacy': typeof PrivacyRoute
+  '/signin': typeof SigninRoute
   '/terms': typeof TermsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/@{$workspaceSlug}/~/': typeof AppAtChar123workspaceSlugChar125Char126IndexRoute
@@ -622,6 +629,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
   '/privacy': typeof PrivacyRoute
+  '/signin': typeof SigninRoute
   '/terms': typeof TermsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/@{$workspaceSlug}/~': typeof AppAtChar123workspaceSlugChar125Char126IndexRoute
@@ -698,6 +706,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/signin': typeof SigninRoute
   '/terms': typeof TermsRoute
   '/_public/': typeof PublicIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -775,6 +784,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/privacy'
+    | '/signin'
     | '/terms'
     | '/api/auth/$'
     | '/@{$workspaceSlug}/~/'
@@ -849,6 +859,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/privacy'
+    | '/signin'
     | '/terms'
     | '/api/auth/$'
     | '/@{$workspaceSlug}/~'
@@ -924,6 +935,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_public'
     | '/privacy'
+    | '/signin'
     | '/terms'
     | '/_public/'
     | '/api/auth/$'
@@ -1001,6 +1013,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
+  SigninRoute: typeof SigninRoute
   TermsRoute: typeof TermsRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -1012,6 +1025,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1755,6 +1775,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
+  SigninRoute: SigninRoute,
   TermsRoute: TermsRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
