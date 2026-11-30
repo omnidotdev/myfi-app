@@ -1,3 +1,4 @@
+import { appBuildId } from "@omnidotdev/thornberry/app-update-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { nitroV2Plugin } from "@tanstack/nitro-v2-vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -16,6 +17,8 @@ export default defineConfig(({ command }) => ({
     external: ["better-auth"],
   },
   plugins: [
+    // Build id an open tab compares with the deployed one (AppUpdateNotice)
+    appBuildId(),
     mkcert(),
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),

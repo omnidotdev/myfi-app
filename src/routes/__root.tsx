@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import type { QueryClient } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import {
@@ -129,6 +130,8 @@ function RootDocument({
       <body className="min-h-screen bg-background text-foreground">
         {children}
         <Scripts />
+        {/* Pick up a new deploy in a tab left open across it */}
+        <AppUpdateNotice product="MyFi" build={import.meta.env.VITE_BUILD_ID} />
       </body>
     </html>
   );
