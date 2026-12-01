@@ -3,6 +3,14 @@ import { Badge } from "@omnidotdev/thornberry/badge";
 import { openCommandPalette } from "@omnidotdev/thornberry/command-palette";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
+  SheetBackdrop,
+  SheetContent,
+  SheetPortal,
+  SheetPositioner,
+  SheetRoot,
+  SheetTitle,
+} from "@omnidotdev/thornberry/sheet";
+import {
   GLOBAL_HOTKEYS,
   hotkeyLabel,
 } from "@omnidotdev/thornberry/use-hotkeys";
@@ -41,9 +49,8 @@ import {
   SunIcon,
   UsersIcon,
   WalletIcon,
-  XIcon,
 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Toaster } from "sonner";
 import ErrorBoundary from "@/components/core/ErrorBoundary";
 import AccountMenu from "@/components/layout/AccountMenu";
@@ -315,6 +322,15 @@ function AuthLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
 
+  // Close the menu drawer when the window widens to the desktop sidebar, so
+  // its page scroll lock never outlives the drawer it belongs to
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const onChange = () => desktop.matches && setMobileMenuOpen(false);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
   const toggleTheme = useCallback(
     () => setTheme(theme === "dark" ? "light" : "dark"),
     [theme, setTheme],
@@ -346,15 +362,12 @@ function AuthLayout() {
         <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-3 border-sidebar-border border-b bg-sidebar px-4 md:hidden print:hidden">
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={mobileMenuOpen}
             className="text-sidebar-foreground"
           >
-            {mobileMenuOpen ? (
-              <XIcon className="size-5" />
-            ) : (
-              <MenuIcon className="size-5" />
-            )}
+            <MenuIcon className="size-5" />
           </button>
           <LogoLockup
             logo={<MyfiMark className="size-6 shrink-0 text-foreground" />}
@@ -374,46 +387,59 @@ function AuthLayout() {
           </button>
         </div>
 
-        {/* Mobile menu overlay */}
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-30 flex flex-col bg-sidebar pt-14 md:hidden print:hidden">
-            {organizations.length > 0 && (
-              <div className="shrink-0 border-sidebar-border border-b p-3">
-                <WorkspaceSwitcher />
-              </div>
-            )}
-
-            <nav className="min-h-0 flex-1 overflow-y-auto p-3">
-              <NavLinks
-                navSlug={navSlug}
-                onNavigate={() => setMobileMenuOpen(false)}
-              />
-            </nav>
-
-            <div className="shrink-0 border-sidebar-border border-t p-3">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex w-full items-center gap-3 rounded-md px-3 py-2 font-medium text-sidebar-foreground text-sm transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        {/* Mobile menu drawer: the shared sheet portals out of the shell,
+            locks the page behind it, and scrolls its own content */}
+        <SheetRoot
+          open={mobileMenuOpen}
+          onOpenChange={({ open }) => setMobileMenuOpen(open)}
+        >
+          <SheetPortal>
+            <SheetBackdrop className="md:hidden print:hidden" />
+            <SheetPositioner>
+              <SheetContent
+                side="left"
+                className="flex w-72 max-w-5/6 flex-col border-sidebar-border bg-sidebar md:hidden print:hidden"
               >
-                {theme === "dark" ? (
-                  <MoonIcon className="size-4" />
-                ) : (
-                  <SunIcon className="size-4" />
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                {organizations.length > 0 && (
+                  <div className="shrink-0 border-sidebar-border border-b p-3">
+                    <WorkspaceSwitcher />
+                  </div>
                 )}
-                Toggle Theme
-                <kbd className="ml-auto rounded border border-sidebar-border px-1.5 py-0.5 font-mono text-[10px] text-sidebar-foreground/50">
-                  T
-                </kbd>
-              </button>
 
-              <AccountMenu
-                user={session?.user}
-                onSelect={() => setMobileMenuOpen(false)}
-              />
-            </div>
-          </div>
-        )}
+                <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
+                  <NavLinks
+                    navSlug={navSlug}
+                    onNavigate={() => setMobileMenuOpen(false)}
+                  />
+                </nav>
+
+                <div className="shrink-0 border-sidebar-border border-t p-3">
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="flex w-full items-center gap-3 rounded-md px-3 py-2 font-medium text-sidebar-foreground text-sm transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                  >
+                    {theme === "dark" ? (
+                      <MoonIcon className="size-4" />
+                    ) : (
+                      <SunIcon className="size-4" />
+                    )}
+                    Toggle Theme
+                    <kbd className="ml-auto rounded border border-sidebar-border px-1.5 py-0.5 font-mono text-[10px] text-sidebar-foreground/50">
+                      T
+                    </kbd>
+                  </button>
+
+                  <AccountMenu
+                    user={session?.user}
+                    onSelect={() => setMobileMenuOpen(false)}
+                  />
+                </div>
+              </SheetContent>
+            </SheetPositioner>
+          </SheetPortal>
+        </SheetRoot>
 
         {/* Sidebar */}
         <aside className="hidden w-64 shrink-0 flex-col border-sidebar-border border-r bg-sidebar md:flex print:hidden">
@@ -452,7 +478,7 @@ function AuthLayout() {
           )}
 
           {/* Nav */}
-          <nav className="min-h-0 flex-1 overflow-y-auto p-3">
+          <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
             <NavLinks navSlug={navSlug} />
           </nav>
 
