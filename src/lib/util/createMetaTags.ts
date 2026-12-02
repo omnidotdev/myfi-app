@@ -1,4 +1,13 @@
+import ogImageAsset from "@/assets/og/og.png?url";
 import app from "@/lib/config/app.config";
+
+/**
+ * Absolute URL of the default share image. It is imported so Vite fingerprints
+ * it (`/assets/og-<hash>.png`): link previews cache an image by URL for days,
+ * so a changed image must get a new URL, and the hash does that automatically.
+ * The unversioned `public/og.png` keeps serving links already shared
+ */
+const defaultOgImage = () => new URL(ogImageAsset, app.url).toString();
 
 interface Params {
   /** Page-specific title. Suffixed with the app name. */
@@ -27,7 +36,7 @@ const createMetaTags = ({
   const title = _title ? `${_title} | ${app.name}` : app.name,
     description = _description ?? app.description,
     url = _url ?? app.url,
-    ogImage = image ?? `${app.url}/og.png`;
+    ogImage = image ?? defaultOgImage();
 
   return [
     { title },
