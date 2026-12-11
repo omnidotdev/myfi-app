@@ -1,4 +1,5 @@
 import { LEGAL_FOOTER_LINKS } from "@omnidotdev/providers/legal";
+import { Badge } from "@omnidotdev/thornberry/badge";
 import {
   createFileRoute,
   Outlet,
@@ -57,6 +58,9 @@ function PublicLayout() {
             <span className="font-medium font-serif text-foreground text-xl tracking-tight">
               {appConfig.name}
             </span>
+            <Badge className="border-primary/20 bg-primary/10 text-primary">
+              Early Access
+            </Badge>
           </a>
 
           {/* Desktop nav */}
