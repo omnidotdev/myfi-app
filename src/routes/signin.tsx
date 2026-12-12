@@ -1,3 +1,4 @@
+import { startSignInOnce } from "@omnidotdev/providers/react";
 import { Button } from "@omnidotdev/thornberry/button";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
@@ -29,16 +30,20 @@ function SignInPage() {
   const [failed, setFailed] = useState(false);
 
   // sign-in is client-only (it navigates to the identity provider), so it
-  // starts from an effect; the button covers a redirect that fails
+  // starts from an effect; the button covers a redirect that fails. Only one
+  // tab signs in at a time: tabs starting together would overwrite each
+  // other's sign-in state, so the others wait and reload once it completes
   const startSignIn = useCallback(
     () =>
-      authClient.signIn
-        .social({
-          provider: "omni",
-          callbackURL: returnTo ?? "/",
-          disableRedirect: false,
-        })
-        .catch(() => setFailed(true)),
+      startSignInOnce(
+        () =>
+          authClient.signIn.social({
+            provider: "omni",
+            callbackURL: returnTo ?? "/",
+            disableRedirect: false,
+          }),
+        { onWaitExpired: () => setFailed(true) },
+      ).catch(() => setFailed(true)),
     [returnTo],
   );
 

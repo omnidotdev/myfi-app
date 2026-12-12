@@ -1,5 +1,9 @@
-import { useIdentitySync } from "@omnidotdev/providers/react";
+import {
+  SessionRecoveryNotice,
+  useIdentitySync,
+} from "@omnidotdev/providers/react";
 import { Badge } from "@omnidotdev/thornberry/badge";
+import { buttonVariants } from "@omnidotdev/thornberry/button";
 import { openCommandPalette } from "@omnidotdev/thornberry/command-palette";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
@@ -20,6 +24,7 @@ import {
   Outlet,
   redirect,
   useParams,
+  useRouter,
 } from "@tanstack/react-router";
 import {
   BanknoteIcon,
@@ -308,15 +313,22 @@ function NavLinks({
 }
 
 function AuthLayout() {
-  const { session, authBaseUrl } = Route.useRouteContext();
+  const { session, authBaseUrl, authStatus, idpSessionHash } =
+    Route.useRouteContext();
+  const router = useRouter();
 
-  // Stay signed in as the same account as Omni: follow a switch or sign-out
-  // made in another app
-  useIdentitySync({
+  // Stay signed in as the same account as Omni (follow a switch or sign-out
+  // made in another app), and restore a sign-in Omni ended (signed out and in
+  // again elsewhere), once across every tab so tabs never race each other's
+  // sign-in
+  const { recovery, signInAgain } = useIdentitySync({
     authBaseUrl,
     subject: session?.user?.identityProviderId,
+    authStatus,
+    idpSessionHash,
     onSignedOut: followSignOut,
     onSwitched: followSwitch,
+    recheck: () => router.invalidate(),
   });
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -350,6 +362,21 @@ function AuthLayout() {
     organizations.find((o) => o.type === "personal")?.slug ??
     organizations[0]?.slug ??
     "";
+
+  // A sign-in that ended shows a short wait while it is restored, or a "Sign
+  // in again" prompt, never empty workspace pages
+  if (recovery !== "idle") {
+    return (
+      <SessionRecoveryNotice
+        recovery={recovery}
+        onSignIn={signInAgain}
+        className="container mx-auto flex flex-col items-center gap-3 px-4 py-24 text-center"
+        titleClassName="font-semibold text-lg"
+        textClassName="max-w-sm text-muted-foreground text-sm"
+        buttonClassName={buttonVariants({ className: "mt-2" })}
+      />
+    );
+  }
 
   return (
     <WorkspaceProvider
