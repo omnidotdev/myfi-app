@@ -29,6 +29,13 @@ export const fetchSession = createServerFn().handler(async () => {
     // organization-less user (who has a valid access token), so callers can
     // prompt a re-login instead of a silent "No workspaces yet" empty state
     authDegraded: isSessionDegraded(session),
+    // A sign-in Omni ended (the identity provider refused the token, e.g.
+    // after signing out elsewhere) comes back without a token too.
+    // `authStatus` tells the two apart for the browser, which restores the
+    // sign-in once (useIdentitySync), and `idpSessionHash` lets it notice the
+    // Omni session was replaced by the same account
+    authStatus: session?.authStatus,
+    idpSessionHash: session?.idpSessionHash,
     // Identity provider base URL, so the browser can check its Omni session
     // (the client bundle carries no build-time auth config)
     authBaseUrl: AUTH_BASE_URL as string | undefined,

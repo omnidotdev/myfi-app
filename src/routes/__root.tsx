@@ -24,10 +24,11 @@ import appStyles from "@/styles.css?url";
 
 const fetchSessionAndTheme = createServerFn({ method: "GET" }).handler(
   async () => {
-    const { session, authBaseUrl } = await fetchSession();
+    const { session, authStatus, idpSessionHash, authBaseUrl } =
+      await fetchSession();
     const theme = await getTheme();
 
-    return { session, authBaseUrl, theme };
+    return { session, authStatus, idpSessionHash, authBaseUrl, theme };
   },
 );
 
@@ -37,9 +38,10 @@ export const Route = createRootRouteWithContext<{
   theme: string;
 }>()({
   beforeLoad: async () => {
-    const { session, authBaseUrl, theme } = await fetchSessionAndTheme();
+    const { session, authStatus, idpSessionHash, authBaseUrl, theme } =
+      await fetchSessionAndTheme();
 
-    return { session, authBaseUrl, theme };
+    return { session, authStatus, idpSessionHash, authBaseUrl, theme };
   },
   head: () => ({
     meta: [

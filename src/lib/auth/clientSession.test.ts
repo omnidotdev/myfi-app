@@ -19,6 +19,7 @@ const authSession: GetAuthSession = {
     identityProviderId: "idp_1",
   },
   accessToken: "at_live",
+  authStatus: "active",
   organizations: [],
 };
 
