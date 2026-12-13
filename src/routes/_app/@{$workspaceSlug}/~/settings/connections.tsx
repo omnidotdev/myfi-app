@@ -42,7 +42,6 @@ export const Route = createFileRoute(
 });
 
 function ConnectionsSettingsPage() {
-  const { session } = Route.useRouteContext();
   const {
     activeBookId,
     books,
@@ -72,8 +71,6 @@ function ConnectionsSettingsPage() {
     useState(false);
   const [payrollCsvResult, setPayrollCsvResult] = useState<string | null>(null);
   const payrollFileRef = useRef<HTMLInputElement>(null);
-
-  const userId = session?.user?.id ?? "";
 
   const fetchConnections = useCallback(async () => {
     if (!activeBookId) return;
@@ -354,7 +351,6 @@ function ConnectionsSettingsPage() {
           {PLAID_ENABLED && (
             <PlaidLinkButton
               bookId={activeBookId ?? ""}
-              userId={userId}
               onSuccess={handleLinkSuccess}
             />
           )}

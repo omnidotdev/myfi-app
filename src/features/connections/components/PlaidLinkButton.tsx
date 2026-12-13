@@ -5,14 +5,13 @@ import { apiFetch } from "@/lib/api/apiFetch";
 
 type Props = {
   bookId: string;
-  userId: string;
   onSuccess: () => void;
 };
 
 /**
  * Open the Plaid Link flow to connect a bank account
  */
-function PlaidLinkButton({ bookId, userId, onSuccess }: Props) {
+function PlaidLinkButton({ bookId, onSuccess }: Props) {
   const [linkToken, setLinkToken] = useState<string | null>(null);
   const [isExchanging, setIsExchanging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +27,7 @@ function PlaidLinkButton({ bookId, userId, onSuccess }: Props) {
         const res = await apiFetch(`/api/plaid/create-link-token`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bookId, userId }),
+          body: JSON.stringify({ bookId }),
         });
 
         const data = await res.json();
@@ -44,7 +43,7 @@ function PlaidLinkButton({ bookId, userId, onSuccess }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [bookId, userId]);
+  }, [bookId]);
 
   const handlePlaidSuccess = useCallback(
     async (publicToken: string, metadata: PlaidLinkOnSuccessMetadata) => {
