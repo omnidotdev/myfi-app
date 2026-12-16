@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { jsonLdScript, webSiteJsonLd } from "@omnidotdev/providers/seo";
 import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import type { QueryClient } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
@@ -44,6 +45,7 @@ export const Route = createRootRouteWithContext<{
     return { session, authStatus, idpSessionHash, authBaseUrl, theme };
   },
   head: () => ({
+    scripts: [jsonLdScript(webSiteJsonLd({ name: app.name, url: app.url }))],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
