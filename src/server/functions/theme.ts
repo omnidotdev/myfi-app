@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 
@@ -7,7 +7,13 @@ const storageKey = "_preferred-theme";
 
 type Theme = z.infer<typeof themeValidator>;
 
-const getTheme = createServerFn().handler(
+/**
+ * Read the theme cookie. Server-only rather than a server function: it is only
+ * called from inside another server function, so the client never references
+ * it and the build leaves it out of the server function manifest, which made
+ * every server-side call fail with "Server function info not found"
+ */
+const getTheme = createServerOnlyFn(
   async () => (getCookie(storageKey) || "light") as Theme,
 );
 
