@@ -1,5 +1,19 @@
 # @omnidotdev/myfi-app
 
+## 0.1.1
+
+### Patch Changes
+
+- [#45](https://github.com/omnidotdev/myfi-app/pull/45) [`1a12774`](https://github.com/omnidotdev/myfi-app/commit/1a1277435bb5508c6be0ca778bcae658fcd1e821) Thanks [@coopbri](https://github.com/coopbri)! - Signing out of Omni and back in somewhere else no longer leaves MyFi's workspace pages empty. MyFi notices its sign-in ended and signs you back in on its own (with no prompt while your Omni sign-in is active), returning you to the same page. With several MyFi tabs open, one tab signs in and the others reload once it is done, so sign-in no longer fails when tabs race. If signing back in on its own does not work, the page offers a "Sign in again" button instead.
+
+- [#51](https://github.com/omnidotdev/myfi-app/pull/51) [`bef6ad6`](https://github.com/omnidotdev/myfi-app/commit/bef6ad678dfa6dbcb317b27c4b0afabaef9783ad) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#53](https://github.com/omnidotdev/myfi-app/pull/53) [`99f31d6`](https://github.com/omnidotdev/myfi-app/commit/99f31d65b98f2a6abcb109f802ff158855b82e42) Thanks [@coopbri](https://github.com/coopbri)! - Signing in now uses your existing Omni session instead of asking for your password again. Use "Switch account" or sign out to sign in as someone else.
+
+- [#54](https://github.com/omnidotdev/myfi-app/pull/54) [`186b119`](https://github.com/omnidotdev/myfi-app/commit/186b119c5668727eca271c4afe650fa4e787477f) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
+- [#50](https://github.com/omnidotdev/myfi-app/pull/50) [`53b5d9f`](https://github.com/omnidotdev/myfi-app/commit/53b5d9fa16e0c02e6b491fa743bb1047365301eb) Thanks [@coopbri](https://github.com/coopbri)! - Updates TanStack Start to fix a cross-site scripting issue.
+
 ## 0.1.0
 
 ### Minor Changes
