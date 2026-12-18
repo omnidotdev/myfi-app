@@ -57,7 +57,7 @@ export const NET_WORTH_MODULES: NetWorthModule[] = [
   {
     key: "crypto",
     name: "Crypto",
-    note: "wallets and DeFi",
+    note: "wallets and tokens",
     color: "var(--color-secondary-400)",
   },
 ];
