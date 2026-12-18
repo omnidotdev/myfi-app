@@ -52,7 +52,7 @@ const modules = [
   },
   {
     name: "Crypto",
-    detail: "Wallets, DeFi and NFTs with cost basis carried through to tax.",
+    detail: "Wallets with cost basis carried through to tax.",
   },
   {
     name: "Assets",
@@ -311,7 +311,7 @@ function Landing() {
             </div>
           </div>
           <p className="mt-6 text-muted-foreground text-sm">
-            Free and open source, forever. No credit card required.
+            Free to start and open source. No credit card required.
           </p>
         </div>
       </section>
