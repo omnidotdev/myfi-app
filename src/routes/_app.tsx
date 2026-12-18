@@ -2,6 +2,7 @@ import {
   SessionRecoveryNotice,
   useIdentitySync,
 } from "@omnidotdev/providers/react";
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import { Badge } from "@omnidotdev/thornberry/badge";
 import { buttonVariants } from "@omnidotdev/thornberry/button";
 import { openCommandPalette } from "@omnidotdev/thornberry/command-palette";
@@ -70,8 +71,14 @@ import { filterNavForBook } from "@/lib/nav/filterNavForBook";
 import { useTheme } from "@/providers/ThemeProvider";
 import { WorkspaceProvider } from "@/providers/WorkspaceProvider";
 
+// every page here sits under `/@{workspaceSlug}/~`, so segment 0 is always the
+// handle: `/@Acme/~/ledger` moves to `/@acme/~/ledger` for good
+const toLowercase = createLowercaseRedirect({ redirect });
+
 export const Route = createFileRoute("/_app")({
   beforeLoad: ({ context: { session }, location }) => {
+    toLowercase({ location });
+
     // keep the page asked for (an email link, say) through sign-in
     if (!session?.user) {
       throw redirect({ to: "/signin", search: { redirect: location.href } });

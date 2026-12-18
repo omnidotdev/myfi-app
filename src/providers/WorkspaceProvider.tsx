@@ -35,6 +35,18 @@ interface WorkspaceContextValue {
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
+/**
+ * The workspace a URL handle names. The URL is always lowercase, while an older
+ * workspace may still hold a slug with capitals, so the match ignores case
+ */
+const findWorkspaceBySlug = (
+  workspaces: OrganizationClaim[],
+  slug: string,
+): OrganizationClaim | undefined => {
+  const handle = slug.toLowerCase();
+  return workspaces.find((o) => o.slug.toLowerCase() === handle);
+};
+
 const STORAGE_KEY = "myfi:activeOrgId";
 
 interface WorkspaceProviderProps {
@@ -73,7 +85,7 @@ const WorkspaceProvider = ({
   // workspace, then the first org. This keeps a refresh on `/@{slug}/...` pinned
   // to that workspace instead of snapping back to organizations[0]
   const urlOrg = activeSlug
-    ? (workspaces.find((o) => o.slug === activeSlug) ?? null)
+    ? (findWorkspaceBySlug(workspaces, activeSlug) ?? null)
     : null;
   const currentWorkspace =
     urlOrg ??
@@ -130,4 +142,4 @@ const WorkspaceProvider = ({
  */
 const useWorkspace = () => useContext(WorkspaceContext);
 
-export { WorkspaceProvider, useWorkspace };
+export { findWorkspaceBySlug, WorkspaceProvider, useWorkspace };
