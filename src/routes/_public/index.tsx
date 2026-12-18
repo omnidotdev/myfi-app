@@ -52,6 +52,8 @@ const modules = [
   },
   {
     name: "Crypto",
+    // DeFi tracking is marked coming soon in the catalog, so it is not claimed here
+    // catalog-snapshot: myfi features (omni-api planConfigs.ts)
     detail: "Wallets with cost basis carried through to tax.",
   },
   {
