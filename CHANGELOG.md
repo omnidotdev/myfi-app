@@ -1,5 +1,15 @@
 # @omnidotdev/myfi-app
 
+## 0.1.2
+
+### Patch Changes
+
+- [#58](https://github.com/omnidotdev/myfi-app/pull/58) [`7fd6fd3`](https://github.com/omnidotdev/myfi-app/commit/7fd6fd3efa1c93bb5ed57143567eb85b504e47b5) Thanks [@coopbri](https://github.com/coopbri)! - The landing page no longer claims DeFi and NFT tracking and says MyFi is free to start.
+
+- [#55](https://github.com/omnidotdev/myfi-app/pull/55) [`a0dc603`](https://github.com/omnidotdev/myfi-app/commit/a0dc603b98b967f4cdf9f198e4982efc5a789a0e) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#57](https://github.com/omnidotdev/myfi-app/pull/57) [`33fc4cf`](https://github.com/omnidotdev/myfi-app/commit/33fc4cf0223ec57b592ef2c53ce55bb4c370ea02) Thanks [@coopbri](https://github.com/coopbri)! - The net worth preview on the home page no longer mentions DeFi, which is still coming soon.
+
 ## 0.1.1
 
 ### Patch Changes
