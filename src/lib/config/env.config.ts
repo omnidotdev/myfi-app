@@ -29,8 +29,15 @@ export const GUSTO_ENABLED = env.VITE_GUSTO_ENABLED === "true";
 
 // Auth config
 const PORT = env.VITE_PORT ?? 3000;
+/**
+ * Public URL of this app. A plain `BASE_URL` is read from the server env
+ * directly: Vite's own `import.meta.env.BASE_URL` (the asset base path, "/",
+ * which `bun test` also sets since Bun 1.5) would shadow it in the merged env
+ */
 export const BASE_URL =
-  env.VITE_BASE_URL || env.BASE_URL || `https://localhost:${PORT}`;
+  env.VITE_BASE_URL ||
+  (typeof window === "undefined" ? process.env.BASE_URL : undefined) ||
+  `https://localhost:${PORT}`;
 export const AUTH_BASE_URL = env.AUTH_BASE_URL || env.VITE_AUTH_BASE_URL;
 // Base URL for the canonical account-management surface. Prefer an explicit
 // account URL; fall back to the console URL so the manage-account link keeps
