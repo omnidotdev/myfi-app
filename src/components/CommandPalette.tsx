@@ -3,7 +3,7 @@ import { CommandPalette as CommandPaletteShell } from "@omnidotdev/thornberry/co
 import {
   GLOBAL_HOTKEYS,
   hotkeyLabel,
-  useHotkeys,
+  useHotkey,
 } from "@omnidotdev/thornberry/use-hotkeys";
 import {
   useNavigate,
@@ -215,7 +215,7 @@ const DESTINATIONS: Destination[] = [
  * every route. Exposes top-level navigation and the theme toggle. Built on the
  * shared Thornberry palette so every Omni app shares the same behavior; this
  * wrapper only supplies MyFi's own actions. The shell owns the open state and
- * the mod+k hotkey, so no local open state is needed here.
+ * the Mod+K hotkey, so no local open state is needed here.
  */
 const CommandPalette = () => {
   const navigate = useNavigate();
@@ -233,10 +233,11 @@ const CommandPalette = () => {
 
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
-  // Bind the theme toggle here so the "t" shortcut matches the hint surfaced on
+  // Bind the theme toggle here so the "T" shortcut matches the hint surfaced on
   // the palette action. This adapter is mounted once at the app root, so the
-  // binding is global and single-sourced (no per-layout listener)
-  useHotkeys(GLOBAL_HOTKEYS.toggleTheme, toggleTheme);
+  // binding is global and single-sourced (no per-layout listener). A single key
+  // never fires while a form field has focus
+  useHotkey(GLOBAL_HOTKEYS.toggleTheme, toggleTheme);
 
   const commands: CommandAction[] = [
     {
