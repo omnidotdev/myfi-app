@@ -18,6 +18,7 @@ import {
 import {
   GLOBAL_HOTKEYS,
   hotkeyLabel,
+  useHotkey,
 } from "@omnidotdev/thornberry/use-hotkeys";
 import {
   createFileRoute,
@@ -339,6 +340,7 @@ function AuthLayout() {
   });
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const { theme, setTheme } = useTheme();
 
   // Close the menu drawer when the window widens to the desktop sidebar, so
@@ -349,6 +351,15 @@ function AuthLayout() {
     desktop.addEventListener("change", onChange);
     return () => desktop.removeEventListener("change", onChange);
   }, []);
+
+  // `b` collapses the desktop sidebar, or opens and closes the mobile menu
+  useHotkey(GLOBAL_HOTKEYS.toggleSidebar, () => {
+    if (window.matchMedia("(min-width: 48rem)").matches) {
+      setSidebarCollapsed((collapsed) => !collapsed);
+    } else {
+      setMobileMenuOpen((open) => !open);
+    }
+  });
 
   const toggleTheme = useCallback(
     () => setTheme(theme === "dark" ? "light" : "dark"),
@@ -476,7 +487,9 @@ function AuthLayout() {
         </SheetRoot>
 
         {/* Sidebar */}
-        <aside className="hidden w-64 shrink-0 flex-col border-sidebar-border border-r bg-sidebar md:flex print:hidden">
+        <aside
+          className={`hidden w-64 shrink-0 flex-col border-sidebar-border border-r bg-sidebar print:hidden ${sidebarCollapsed ? "" : "md:flex"}`}
+        >
           {/* Brand */}
           <div className="flex h-16 shrink-0 items-center gap-2 border-sidebar-border border-b px-4">
             <LogoLockup
