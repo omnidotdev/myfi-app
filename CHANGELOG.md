@@ -1,5 +1,23 @@
 # @omnidotdev/myfi-app
 
+## 0.1.2
+
+### Patch Changes
+
+- [#59](https://github.com/omnidotdev/myfi-app/pull/59) [`cd62e9a`](https://github.com/omnidotdev/myfi-app/commit/cd62e9a3c4e00b4a14223e297ad10423a82fb0c6) Thanks [@coopbri](https://github.com/coopbri)! - A `BASE_URL` set in the server environment is now honored instead of being replaced by the asset base path.
+
+- [#59](https://github.com/omnidotdev/myfi-app/pull/59) [`cd62e9a`](https://github.com/omnidotdev/myfi-app/commit/cd62e9a3c4e00b4a14223e297ad10423a82fb0c6) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` header for sign-in rate limits and session IPs. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#27](https://github.com/omnidotdev/myfi-app/pull/27) [`1db377e`](https://github.com/omnidotdev/myfi-app/commit/1db377e7c85c138fa13c9b5efcb914f710ebbdc5) Thanks [@coopbri](https://github.com/coopbri)! - Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut. Press `b` to show or hide the sidebar.
+
+- [#58](https://github.com/omnidotdev/myfi-app/pull/58) [`7fd6fd3`](https://github.com/omnidotdev/myfi-app/commit/7fd6fd3efa1c93bb5ed57143567eb85b504e47b5) Thanks [@coopbri](https://github.com/coopbri)! - The landing page no longer claims DeFi and NFT tracking and says MyFi is free to start.
+
+- [#55](https://github.com/omnidotdev/myfi-app/pull/55) [`a0dc603`](https://github.com/omnidotdev/myfi-app/commit/a0dc603b98b967f4cdf9f198e4982efc5a789a0e) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#57](https://github.com/omnidotdev/myfi-app/pull/57) [`33fc4cf`](https://github.com/omnidotdev/myfi-app/commit/33fc4cf0223ec57b592ef2c53ce55bb4c370ea02) Thanks [@coopbri](https://github.com/coopbri)! - The net worth preview on the home page no longer mentions DeFi, which is still coming soon.
+
+- [#27](https://github.com/omnidotdev/myfi-app/pull/27) [`1db377e`](https://github.com/omnidotdev/myfi-app/commit/1db377e7c85c138fa13c9b5efcb914f710ebbdc5) Thanks [@coopbri](https://github.com/coopbri)! - Scrollbars are thin and muted, with the same look as every other Omni app, in light and dark.
+
 ## 0.1.1
 
 ### Patch Changes
